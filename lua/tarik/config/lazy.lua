@@ -1,0 +1,43 @@
+-- Bootstrap lazy.nvim
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+
+if not vim.uv.fs_stat(lazypath) then
+    local output = vim.fn.system({
+        "git",
+        "clone",
+        "--filter=blob:none",
+        "--branch=stable",
+        "https://github.com/folke/lazy.nvim.git",
+        lazypath,
+    })
+
+    if vim.v.shell_error ~= 0 then
+        error("Failed to clone lazy.nvim:\n" .. output)
+    end
+end
+
+vim.opt.rtp:prepend(lazypath)
+
+-- Plugin manager configuration
+require("lazy").setup({
+    spec = {
+        { import = "tarik.plugins" },
+        { import = "tarik.plugins.lsp" },
+    },
+
+    defaults = {
+        lazy = false,
+    },
+
+    install = {
+        colorscheme = { "nightfly" },
+    },
+
+    checker = {
+        enabled = false,
+    },
+
+    rocks = {
+        enabled = false,
+    },
+})
